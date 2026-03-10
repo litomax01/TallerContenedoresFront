@@ -1,14 +1,11 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpResponse } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Media } from '../models/media';
 
-@Injectable({
-  providedIn: 'root'
-})
+@Injectable({ providedIn: 'root' })
 export class MediaService {
-
-  private apiUrl = 'http://localhost:8081/api/media';
+  private apiUrl = '/api/media';
 
   constructor(private http: HttpClient) {}
 
@@ -16,7 +13,19 @@ export class MediaService {
     return this.http.get<Media[]>(this.apiUrl);
   }
 
-  create(media: Media): Observable<Media> {
-    return this.http.post<Media>(this.apiUrl, media);
+  getById(id: number): Observable<Media> {
+    return this.http.get<Media>(`${this.apiUrl}/${id}`);
+  }
+
+  create(media: Media): Observable<HttpResponse<string>> {
+    return this.http.post(this.apiUrl, media, { observe: 'response', responseType: 'text' });
+  }
+
+  update(id: number, media: Media): Observable<HttpResponse<string>> {
+    return this.http.put(`${this.apiUrl}/${id}`, media, { observe: 'response', responseType: 'text' });
+  }
+
+  delete(id: number): Observable<HttpResponse<string>> {
+    return this.http.delete(`${this.apiUrl}/${id}`, { observe: 'response', responseType: 'text' });
   }
 }

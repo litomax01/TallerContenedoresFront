@@ -1,16 +1,10 @@
 import { Component } from '@angular/core';
-import { MediaFormComponent } from './components/media-form/media-form.component';
-import { MediaListComponent } from './components/media-list/media-list.component';
+import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [
-    MediaFormComponent,
-    MediaListComponent
-  ],
-  templateUrl: './app.component.html',
-  styleUrls: ['./app.component.css']
+  imports: [RouterOutlet],
+  templateUrl: './app.component.html'
 })
-export class AppComponent {
-}
+export class AppComponent {}
